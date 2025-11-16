@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusFact — Checkliste (Umfrage & Auswertung)</title>
+  <style>
+    :root{--bg:#f7f9fc;--card:#ffffff;--accent:#0b66c3;--muted:#666;}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);margin:0;padding:20px;color:#111;}
+    .container{max-width:900px;margin:0 auto;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .card{background:var(--card);border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(12,34,60,0.06);margin-bottom:14px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1/-1}
+    input[type="text"], textarea, select, input[type="number"]{
+      width:100%;padding:8px;border:1px solid #e0e6ef;border-radius:6px;font-size:14px;
+    }
+    textarea{min-height:70px;resize:vertical}
+    .range-row{display:flex;align-items:center;gap:10px}
+    input[type="range"]{flex:1}
+    .small{font-size:13px;color:var(--muted)}
+    button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .result{font-size:16px;font-weight:700}
+    .category{display:inline-block;padding:6px 10px;border-radius:8px;color:white}
+    .cat-strong{background:#2d9a4a}
+    .cat-mid{background:#f0a500}
+    .cat-weak{background:#d9534f}
+    footer{margin-top:10px;text-align:right;font-size:13px;color:var(--muted)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    @media (max-width:700px){ .row{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>FocusFact — Checkliste (Umfrage & Auswertung)</h1>
+        <p class="lead">Online-Formular basierend auf der FocusFact-Checkliste. Skala 1–10; Auswertung erfolgt sofort.</p>
+      </div>
+    </header>
+
+    <form id="surveyForm" class="card" onsubmit="return false;">
+      <div class="row">
+        <div>
+          <label>Welchem Bereich gehört das Projekt an?</label>
+          <select id="bereich" aria-label="Bereich">
+            <option value="Gesundheitsförderung">Gesundheitsförderung</option>
+            <option value="Prävention">Prävention</option>
+            <option value="Vorsorge">Vorsorge</option>
+            <option value="Andere">Andere</option>
+          </select>
+        </div>
+        <div>
+          <label>Titel klar und verständlich?</label>
+          <select id="titel_klar">
+            <option value="Ja">Ja</option>
+            <option value="Nein">Nein</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Ist das Projektziel klar definiert?</label>
+          <select id="ziel_definiert">
+            <option value="Ja">Ja</option>
+            <option value="Nein">Nein</option>
+          </select>
+        </div>
+        <div>
+          <label>Projekt-Titel (optional)</label>
+          <input id="projekt_titel" type="text" placeholder="Projekt-Titel eingeben" />
+        </div>
+
+        <div class="full">
+          <label>Drei Stärken (je Feld eine Stärke)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <input id="staerke1" type="text" placeholder="Stärke 1" />
+            <input id="staerke2" type="text" placeholder="Stärke 2" />
+            <input id="staerke3" type="text" placeholder="Stärke 3" />
+          </div>
+        </div>
+
+        <div class="full">
+          <label>Drei Schwächen (je Feld eine Schwäche)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <input id="schwaeche1" type="text" placeholder="Schwäche 1" />
+            <input id="schwaeche2" type="text" placeholder="Schwäche 2" />
+            <input id="schwaeche3" type="text" placeholder="Schwäche 3" />
+          </div>
+        </div>
+
+        <div class="full">
+          <label>Bewerte die folgenden Dimensionen (1 = sehr schlecht, 10 = sehr gut)</label>
+
+          <div class="card" style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><strong>1. Formale Kriterien</strong><div class="small">z. B. Förderberechtigung, rechtliche Voraussetzungen, Laufzeit</div></div>
+              <div id="val1" class="muted">5</div>
+            </div>
+            <div class="range-row"><input id="dim1" type="range" min="1" max="10" value="5" oninput="updateVal(1)"> <div class="small">(<span id="dim1v">5</span>)</div></div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><strong>2. Inhaltliche Passung</strong><div class="small">z. B. Zielgruppe, Relevanz</div></div>
+              <div id="val2" class="muted">5</div>
+            </div>
+            <div class="range-row"><input id="dim2" type="range" min="1" max="10" value="5" oninput="updateVal(2)"> <div class="small">(<span id="dim2v">5</span>)</div></div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><strong>3. Qualität & Methodik</strong><div class="small">z. B. Theoriebezug, Umsetzbarkeit</div></div>
+              <div id="val3" class="muted">5</div>
+            </div>
+            <div class="range-row"><input id="dim3" type="range" min="1" max="10" value="5" oninput="updateVal(3)"> <div class="small">(<span id="dim3v">5</span>)</div></div>
+          </div>
+
+          <div class="card" style="margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><strong>4. Wirkung & Evaluation</strong><div class="small">z. B. geplante Wirksamkeitsmessung, Nachhaltigkeit</div></div>
+              <div id="val4" class="muted">5</div>
+            </div>
+            <div class="range-row"><input id="dim4" type="range" min="1" max="10" value="5" oninput="updateVal(4)"> <div class="small">(<span id="dim4v">5</span>)</div></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><strong>5. Wirtschaft & Ressourcen</strong><div class="small">z. B. Kostenkalkulation, Teamkompetenz</div></div>
+              <div id="val5" class="muted">5</div>
+            </div>
+            <div class="range-row"><input id="dim5" type="range" min="1" max="10" value="5" oninput="updateVal(5)"> <div class="small">(<span id="dim5v">5</span>)</div></div>
+          </div>
+
+        </div>
+
+        <div class="full">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
+            <button type="button" onclick="calculate()">Auswertung anzeigen</button>
+            <button type="button" onclick="resetForm()" style="background:#777">Zurücksetzen</button>
+            <div style="margin-left:auto" class="muted">Export: Ergebnis kopieren oder herunterladen</div>
+          </div>
+        </div>
+
+      </div><!-- row -->
+    </form>
+
+    <div id="resultCard" class="card" style="display:none">
+      <div id="summary" class="result"></div>
+      <div id="details" style="margin-top:10px"></div>
+      <div style="margin-top:12px" class="actions">
+        <button onclick="copyResult()">Ergebnis kopieren</button>
+        <button onclick="downloadResult()">Als JSON herunterladen</button>
+      </div>
+    </div>
+
+    <footer>Basierend auf der FocusFact-Checkliste. Skala: 1–10; Maximalpunktzahl: 50. :contentReference[oaicite:1]{index=1}</footer>
+  </div>
+
+  <script>
+    function updateVal(n){
+      const v = document.getElementById('dim'+n).value;
+      document.getElementById('dim'+n+'v').textContent = v;
+      document.getElementById('val'+n).textContent = v;
+    }
+
+    function calculate(){
+      const titel = document.getElementById('projekt_titel').value.trim();
+      const bereich = document.getElementById('bereich').value;
+      const titel_klar = document.getElementById('titel_klar').value;
+      const ziel_def = document.getElementById('ziel_definiert').value;
+
+      const s1 = document.getElementById('staerke1').value;
+      const s2 = document.getElementById('staerke2').value;
+      const s3 = document.getElementById('staerke3').value;
+      const w1 = document.getElementById('schwaeche1').value;
+      const w2 = document.getElementById('schwaeche2').value;
+      const w3 = document.getElementById('schwaeche3').value;
+
+      const dims = [];
+      for(let i=1;i<=5;i++){ dims.push(parseInt(document.getElementById('dim'+i).value,10)); }
+
+      const sum = dims.reduce((a,b)=>a+b,0);
+      const pct = Math.round((sum/50)*100);
+      let categoryText = '';
+      let catClass = '';
+      if(sum >= 41){ categoryText = 'Starkes Projekt'; catClass = 'cat-strong'; }
+      else if(sum >= 31){ categoryText = 'Mindestkriterien erfüllt – Anpassungen notwendig'; catClass = 'cat-mid'; }
+      else { categoryText = 'Entspricht nicht den Mindestkriterien'; catClass = 'cat-weak'; }
+
+      // Build summary HTML
+      const summary = document.getElementById('summary');
+      summary.innerHTML = `
+        Ergebnis für: <strong>${titel || '(Kein Titel)'}</strong> — Bereich: <strong>${bereich}</strong><br>
+        <div style="margin-top:8px">Gesamtpunkte: <strong>${sum}</strong> / 50 (${pct}%)
+        <span class="category ${catClass}" style="margin-left:10px">${categoryText}</span>
+        </div>
+      `;
+
+      // details
+      const details = document.getElementById('details');
+      details.innerHTML = `
+        <div style="margin-top:8px">
+          <strong>Einzelergebnisse:</strong>
+          <ul>
+            <li>Formale Kriterien: ${dims[0]}</li>
+            <li>Inhaltliche Passung: ${dims[1]}</li>
+            <li>Qualität & Methodik: ${dims[2]}</li>
+            <li>Wirkung & Evaluation: ${dims[3]}</li>
+            <li>Wirtschaft & Ressourcen: ${dims[4]}</li>
+          </ul>
+        </div>
+        <div style="margin-top:6px">
+          <strong>Stärken:</strong> ${[s1,s2,s3].filter(Boolean).join(' • ') || 'keine angegeben'}<br>
+          <strong>Schwächen:</strong> ${[w1,w2,w3].filter(Boolean).join(' • ') || 'keine angegeben'}
+        </div>
+        <div style="margin-top:8px" class="small muted">
+          Hinweis: Die Bewertung basiert auf Summenwerten (max. 50). Interpretation gemäß Checkliste.
+        </div>
+      `;
+
+      // show card
+      document.getElementById('resultCard').style.display = 'block';
+
+      // store current result object for export/copy
+      window.latestResult = {
+        titel: titel || null,
+        bereich, titel_klar, ziel_definiert: ziel_def,
+        staerken: [s1,s2,s3],
+        schwaechen: [w1,w2,w3],
+        dims, sum, pct, categoryText, timestamp: new Date().toISOString()
+      };
+    }
+
+    function resetForm(){
+      document.getElementById('surveyForm').reset();
+      for(let i=1;i<=5;i++){ document.getElementById('dim'+i).value = 5; updateVal(i); }
+      document.getElementById('resultCard').style.display = 'none';
+      window.latestResult = null;
+    }
+
+    function copyResult(){
+      if(!window.latestResult){ alert('Bitte zuerst Auswertung durchführen.'); return; }
+      const text = formatResultText(window.latestResult);
+      navigator.clipboard?.writeText(text).then(()=>{ alert('Ergebnis in die Zwischenablage kopiert.'); }, ()=>{ alert('Kopieren fehlgeschlagen — vielleicht kein Clipboard-Zugriff.'); });
+    }
+
+    function downloadResult(){
+      if(!window.latestResult){ alert('Bitte zuerst Auswertung durchführen.'); return; }
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.latestResult, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = (window.latestResult.titel ? window.latestResult.titel.replace(/[^a-z0-9\-]+/gi,'_') : 'focusfact_result') + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function formatResultText(r){
+      return [
+        `FocusFact Auswertung — ${r.titel || '(Kein Titel)'}`,
+        `Bereich: ${r.bereich}`,
+        `Punkte: ${r.sum} / 50 (${r.pct}%)`,
+        `Kategorie: ${r.categoryText || ''}`,
+        '',
+        'Einzelergebnisse:',
+        ` - Formale Kriterien: ${r.dims[0]}`,
+        ` - Inhaltliche Passung: ${r.dims[1]}`,
+        ` - Qualität & Methodik: ${r.dims[2]}`,
+        ` - Wirkung & Evaluation: ${r.dims[3]}`,
+        ` - Wirtschaft & Ressourcen: ${r.dims[4]}`,
+        '',
+        `Stärken: ${r.staerken.filter(Boolean).join('; ') || 'keine'}`,
+        `Schwächen: ${r.schwaechen.filter(Boolean).join('; ') || 'keine'}`,
+        '',
+        `Export-Zeit: ${r.timestamp}`
+      ].join('\n');
+    }
+
+    // initialize values
+    for(let i=1;i<=5;i++){ updateVal(i); }
+  </script>
+</body>
+</html>
