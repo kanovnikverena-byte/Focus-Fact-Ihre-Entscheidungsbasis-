@@ -1,0 +1,1 @@
+Das Focus Fact soll Entscheidungsträgern:innen im Prozess der Entscheidung unterstützen, welches Projekt in den "Recall" zur näheren Betrachtung kommt. Zudem den Entscheidungsträger:innen den Unterschied zwischen Prävention und Gesundheitsförderung zu erläutern.
